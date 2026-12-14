@@ -14,11 +14,15 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "Live Feed Demo",
+              href: "#live-demo"
+            },
+            {
               name: "How It Works",
               href: "#process"
             },
             {
-              name: "Revenue Calculator",
+              name: "24% Cut & Model",
               href: "#pricing"
             },
             {
