@@ -1,14 +1,10 @@
 import { Outlet } from "react-router-dom";
 import NavbarHudBar from "@/components/navbars/NavbarHudBar";
 import FooterFieldWordmark from "@/components/sections/footer/FooterFieldWordmark";
-import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="silver" data-card="filled" data-pattern="contour">
-      <div className="kit-pattern" aria-hidden="true">
-        <ContourLinesBackground className="text-foreground/8" />
-      </div>
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-particles="architecture" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarHudBar
           brand="HOSTLINE"
