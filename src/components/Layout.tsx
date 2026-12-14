@@ -11,24 +11,28 @@ export default function Layout() {
           navItems={[
             {
               name: "Services",
-              href: "#services"
+              href: "/#services"
+            },
+            {
+              name: "24% Model & Demo",
+              href: "/management"
             },
             {
               name: "How It Works",
-              href: "#process"
+              href: "/#process"
             },
             {
               name: "Revenue Calculator",
-              href: "#pricing"
+              href: "/#pricing"
             },
             {
               name: "Residences",
-              href: "#gallery"
+              href: "/#gallery"
             }
           ]}
           primaryButton={{
             text: "Get Started",
-            href: "#contact"
+            href: "/#contact"
           }}
         />
       </header>
@@ -65,16 +69,20 @@ export default function Layout() {
               title: "Management",
               links: [
                 {
+                  text: "24% Model & Demo",
+                  href: "/management"
+                },
+                {
                   text: "Property Oversight",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Revenue Strategy",
-                  href: "#pricing"
+                  href: "/#pricing"
                 },
                 {
                   text: "Launch Timeline",
-                  href: "#process"
+                  href: "/#process"
                 }
               ]
             },
