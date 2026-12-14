@@ -24,9 +24,6 @@ export default function HomePage() {
             text: "Discover Potential",
             href: "#pricing"
           }}
-          readoutValue={38.5}
-          readoutUnit="%"
-          readoutCaption="Average occupancy 88%, net revenue $5,200"
           scrollHint="Scroll to explore"
           introDelay={1.4}
         />
