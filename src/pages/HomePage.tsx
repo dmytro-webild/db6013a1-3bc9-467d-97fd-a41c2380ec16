@@ -40,7 +40,7 @@ export default function HomePage() {
             {
               label: "Property Oversight",
               title: "End-to-End Property Management",
-              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-swimming-pool-with-umbrella-chair-lounge-around-there-leisure-travel_74190-7876.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-swimming-pool-with-umbrella-chair-lounge-around-there-leisure-travel_74190-7876.jpg?_wi=1",
               imageAlt: "Outdoor swimming pool with umbrella chair lounge around there for leisure travel",
               description: "Complete property oversight, routine inspections, and preventive care for total peace of mind."
             },
@@ -77,7 +77,7 @@ export default function HomePage() {
             {
               title: "Lake Geneva Waterfront Estate",
               readout: "$6,800 Net/Mo",
-              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-swimming-pool-with-umbrella-chair-lounge-around-there-leisure-travel_74190-7876.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-swimming-pool-with-umbrella-chair-lounge-around-there-leisure-travel_74190-7876.jpg?_wi=2",
               imageAlt: "luxury waterfront lake house estate in lake geneva wisconsin"
             },
             {
