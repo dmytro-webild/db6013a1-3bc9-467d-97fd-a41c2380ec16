@@ -37,29 +37,29 @@ const DEFAULT_ITEMS: ServiceItem[] = [
   {
     label: "Vendor Dispatch",
     title: "Local Repairs & Maintenance Routing",
-    imageSrc: "https://img.b2bpic.net/free-photo/outdoor-swimming-pool-with-umbrella-chair-lounge-around-there-leisure-travel_74190-7876.jpg?_wi=1",
-    imageAlt: "Luxury home outdoor swimming pool and patio area needing regular maintenance",
+    imageSrc: "https://img.b2bpic.net/free-photo/hammocks-spa-with-wooden-boxes_1203-1121.jpg",
+    imageAlt: "Hammocks in a spa with wooden boxes",
     description: "We don't use slow internal crews — we dispatch top licensed local plumbers, electricians, and handymen the moment an issue arises, with live repair notifications sent to your phone."
   },
   {
     label: "Housekeeping",
     title: "Vetted Professional Cleaning Teams",
-    imageSrc: "https://img.b2bpic.net/free-photo/bedroom-space-apartment-with-grey-wall-two-lamps-cabinets_1262-12240.jpg",
-    imageAlt: "Immaculate luxury bedroom suite after turnover cleaning",
+    imageSrc: "https://img.b2bpic.net/free-photo/interior-design-neoclassical-style-with-furnishings-decor_23-2151199312.jpg",
+    imageAlt: "Interior design in neoclassical style with furnishings and decor",
     description: "Turnover housekeeping is routed to verified local cleaning companies with strict 50-point quality inspections verified before every guest check-in."
   },
   {
     label: "Smart Alerts",
     title: "Ring Doorbell & Phone Notifications",
-    imageSrc: "https://img.b2bpic.net/free-photo/smiling-girl-talking-phone-touching-screen-tablet_1157-1988.jpg",
-    imageAlt: "Homeowner receiving live smartphone notifications about property events",
+    imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-holding-smartphone_23-2150226069.jpg",
+    imageAlt: "Medium shot man holding smartphone",
     description: "Get real-time mobile push notifications when the doorbell rings, smart locks unlock, turnover cleaning finishes, or a leaky pipe gets repaired."
   },
   {
     label: "Fee Structure",
     title: "Transparent 24% Revenue Cut",
-    imageSrc: "https://img.b2bpic.net/free-photo/businessman-showing-stock-demand-surge-large-display_482257-116045.jpg",
-    imageAlt: "Revenue growth graph displaying property owner returns",
+    imageSrc: "https://img.b2bpic.net/free-photo/dynamic-data-visualization-3d_23-2151904312.jpg",
+    imageAlt: "Dynamic data visualization in 3d",
     description: "Home owners pay us a simple 24% cut of rental earnings for complete operational management, vendor routing, guest support, and owner app tracking."
   }
 ];
