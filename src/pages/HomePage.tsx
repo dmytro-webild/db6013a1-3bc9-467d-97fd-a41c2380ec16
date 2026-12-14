@@ -221,7 +221,7 @@ export default function HomePage() {
               quote: "The owner performance reports provide complete financial clarity without any operational stress.",
               name: "Lauren Okafor",
               role: "Portfolio Owner, Luxury Estates",
-              imageSrc: "https://img.b2bpic.net/free-photo/view-luxurious-villa-with-modern-architectural-design_23-2151694153.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-luxurious-villa-with-modern-architectural-design_23-2151694153.jpg?_wi=1",
               imageAlt: "luxurious modern villa in misty landscape"
             }
           ]}
