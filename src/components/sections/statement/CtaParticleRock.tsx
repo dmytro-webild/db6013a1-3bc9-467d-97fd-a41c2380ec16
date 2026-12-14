@@ -1,7 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import { useKitMotion } from "@/components/kit/kitMotion";
+import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Button = { text: string; href: string };
 
@@ -15,8 +21,6 @@ type CtaParticleRockProps = {
   className?: string;
 };
 
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
-
 export default function CtaParticleRock({
   label = "Ready For Automated Management?",
   title = "Route Your Property. Enjoy Passive Returns.",
@@ -26,52 +30,61 @@ export default function CtaParticleRock({
   ariaLabel,
   className = "",
 }: CtaParticleRockProps) {
+  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["end end", "end start"] });
+  const depth = useTransform(scrollYProgress, [0, 1], reduce ? [60, 60] : [40, 80]);
+  const bowHeight = useTransform(depth, (d) => `calc(${d}px * var(--bow-k))`);
 
   return (
-    <section aria-label={ariaLabel ?? title} className={`relative z-[1] flex min-h-[70svh] items-center bg-deep text-deep-foreground py-[var(--section-space)] ${className}`}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
-        {label && (
-          <div className="flex items-center gap-[0.625rem] mb-3">
-            <div aria-hidden="true" className="size-[0.5rem] shrink-0 bg-accent" />
-            <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-deep-foreground/80">
-              {label}
+    <section ref={ref} aria-label={ariaLabel ?? title} className={cn("relative", className)}>
+      <div className="pt-[var(--section-space)] pb-[calc(var(--section-space)*0.6)] text-foreground bg-background">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: kit.slow, ease: kit.ease }}
+          className="mx-auto flex w-[var(--container)] flex-col items-center text-center"
+        >
+          {label && (
+            <p className="mb-4 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{label}</p>
+          )}
+          <h2 className="max-w-[20em] text-balance font-serif text-[length:var(--text-h1)] font-normal normal-case leading-[1.05] tracking-[-0.01em] [font-stretch:100%] [overflow-wrap:anywhere]">
+            {title}
+          </h2>
+          {description && (
+            <p className="mt-4 max-w-[32rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.45] text-muted-foreground">
+              {description}
             </p>
-          </div>
-        )}
-
-        <TerminalTitleSweep
-          text={title}
-          final="var(--deep-foreground)"
-          className="max-w-[18ch] text-balance text-[length:min(var(--text-display),8vw)] leading-[0.98] tracking-[-0.04em] font-heading font-normal"
-        />
-
-        {description && (
-          <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[36rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.45] text-deep-foreground/75">
-            {description}
-          </p>
-        )}
-
-        {(primaryButton || secondaryButton) && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: EXPO_OUT, delay: 0.2 }}
-            className="mt-[clamp(2.5rem,5vw,4rem)] flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center"
-          >
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary min-h-[3.6875rem] px-[clamp(2rem,4vw,3.5rem)] tracking-[0.12375rem]">
-                <p className="btn-label">{primaryButton.text}</p>
-              </a>
-            )}
-            {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary min-h-[3.6875rem] bg-background/10 border border-deep-foreground/15 text-deep-foreground hover:text-accent px-[clamp(2rem,4vw,3.5rem)] tracking-[0.12375rem]">
-                <p className="btn-label">{secondaryButton.text}</p>
-              </a>
-            )}
-          </motion.div>
-        )}
+          )}
+          {(primaryButton || secondaryButton) && (
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              {primaryButton && (
+                <div className="flex">
+                  <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary min-h-[3.25rem] px-6" />
+                </div>
+              )}
+              {secondaryButton && (
+                <div className="flex">
+                  <CharacterStaggerButton unstyled text={secondaryButton.text} href={secondaryButton.href} className="btn-secondary min-h-[3.25rem] px-6" />
+                </div>
+              )}
+            </div>
+          )}
+        </motion.div>
+      </div>
+      <div className="relative flex h-[calc(5rem*var(--bow-k))] flex-col [--bow-k:1.8] lg:[--bow-k:1]">
+        <motion.svg
+          aria-hidden
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          style={{ height: bowHeight } as unknown as MotionStyle}
+          className="block w-full shrink-0 fill-secondary"
+        >
+          <path d="M0,0 Q50,100 100,0 L100,100 L0,100 Z" />
+        </motion.svg>
+        <div className="-mt-px flex-1 bg-secondary" />
       </div>
     </section>
   );
