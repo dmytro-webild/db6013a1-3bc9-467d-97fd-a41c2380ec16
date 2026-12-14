@@ -40,7 +40,8 @@ export default function Layout() {
           brand="HOSTLINE"
           offices={[
             "Miami, Florida",
-            "Aspen, Colorado"
+            "Aspen, Colorado",
+            "Lake Geneva, Wisconsin"
           ]}
           columns={[
             {
