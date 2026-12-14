@@ -4,7 +4,6 @@ import GalleryFieldRail from "@/components/sections/gallery/GalleryFieldRail";
 import PricingReadoutPlans from "@/components/sections/pricing/PricingReadoutPlans";
 import ProcessGrowSteps from "@/components/sections/features/ProcessGrowSteps";
 import CtaParticleRock from "@/components/sections/statement/CtaParticleRock";
-import TestimonialCaseSlider from "@/components/sections/testimonial/TestimonialCaseSlider";
 import ContactTickForm from "@/components/sections/contact/ContactTickForm";
 import LoaderSignalDot from "@/components/loaders/LoaderSignalDot";
 
@@ -188,43 +187,6 @@ export default function HomePage() {
             text: "Estimate Revenue",
             href: "#pricing"
           }}
-        />
-      </div>
-
-      <div id="testimonial" data-webild-section="TestimonialCaseSlider" data-webild-section-id="TestimonialCaseSlider-1" data-section="testimonial">
-        <TestimonialCaseSlider
-          tag="Feedback"
-          title="Partners in Prosperity"
-          items={[
-            {
-              quote: "Hostline elevated our coastal villa occupancy while delivering completely hands-off income every month.",
-              name: "Jordan Kelly",
-              role: "Property Owner, Coastal Villa",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-young-woman-relax-smile-leisure-vacation-around-swimming-pool-resort-hotel_74190-14525.jpg",
-              imageAlt: "Portrait beautiful young woman relax smile leisure on vacation around swimming pool in resort hotel"
-            },
-            {
-              quote: "Their five-star hospitality standards and dynamic pricing tripled our annual luxury rental returns.",
-              name: "Hannah Barnes",
-              role: "Estate Owner, Waterfront",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-woman-beautiful-lace-dress-beside-rooftop-pool_231208-6837.jpg",
-              imageAlt: "Young woman Woman in beautiful lace dress beside rooftop pool"
-            },
-            {
-              quote: "From guest reception to immaculate turnover cleaning, our mountain retreat is managed flawlessly.",
-              name: "Ethan Sullivan",
-              role: "Homeowner, Mountain Retreat",
-              imageSrc: "https://img.b2bpic.net/free-photo/attractive-woman-standing-with-coffee-near-window_7502-9288.jpg",
-              imageAlt: "Attractive woman standing with coffee near window"
-            },
-            {
-              quote: "The owner performance reports provide complete financial clarity without any operational stress.",
-              name: "Lauren Okafor",
-              role: "Portfolio Owner, Luxury Estates",
-              imageSrc: "https://img.b2bpic.net/free-photo/view-luxurious-villa-with-modern-architectural-design_23-2151694153.jpg?_wi=1",
-              imageAlt: "luxurious modern villa in misty landscape"
-            }
-          ]}
         />
       </div>
 
