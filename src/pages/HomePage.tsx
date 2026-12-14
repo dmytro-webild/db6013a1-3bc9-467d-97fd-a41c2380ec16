@@ -77,8 +77,8 @@ export default function HomePage() {
             {
               title: "Lake Geneva Waterfront Estate",
               readout: "$6,800 Net/Mo",
-              imageSrc: "photo://luxury waterfront lake house estate in lake geneva wisconsin",
-              imageAlt: "Luxury waterfront lake house estate in Lake Geneva Wisconsin"
+              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-swimming-pool-with-umbrella-chair-lounge-around-there-leisure-travel_74190-7876.jpg",
+              imageAlt: "luxury waterfront lake house estate in lake geneva wisconsin"
             },
             {
               title: "Oceanfront Glass Estate",
