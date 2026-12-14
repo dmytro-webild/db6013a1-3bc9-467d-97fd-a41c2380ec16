@@ -1,7 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import { useKitMotion } from "@/components/kit/kitMotion";
+import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
+import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Plan = {
   name: string;
@@ -9,6 +16,8 @@ type Plan = {
   period?: string;
   description?: string;
   features?: string[];
+  featured?: boolean;
+  badge?: string;
   button?: { text: string; href: string };
 };
 
@@ -21,92 +30,126 @@ type PricingReadoutPlansProps = {
   className?: string;
 };
 
-const pad = (value: number) => String(value).padStart(2, "0");
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+const DEFAULT_ITEMS: Plan[] = [
+  {
+    name: "Standard Property",
+    price: "24%",
+    period: "cut of rental earnings",
+    description: "Home owners pay a simple 24% fee for full-service vendor routing and operation management.",
+    features: [
+      "Local cleaning & turnover dispatch",
+      "Contractor repair routing (plumbers, handymen)",
+      "Live phone notifications for all events",
+      "Ring doorbell & smart entry integration",
+      "24/7 guest communications & pricing"
+    ],
+    button: {
+      text: "Get Started",
+      href: "#contact"
+    }
+  },
+  {
+    name: "Luxury Estate",
+    price: "24%",
+    period: "cut of rental earnings",
+    description: "Tailored management routing for high-value luxury residences and multi-home portfolios.",
+    featured: true,
+    badge: "Full Portfolio",
+    features: [
+      "Bespoke vendor SLA & priority dispatch",
+      "Dedicated account manager",
+      "Custom owner portal & financial reports",
+      "Full operational coverage & ring monitoring"
+    ],
+    button: {
+      text: "Request Consultation",
+      href: "#contact"
+    }
+  }
+];
+
+const columns = (count: number) => {
+  if (count <= 1) return "grid-cols-1 max-w-[28rem]";
+  if (count === 2) return "grid-cols-1 lg:grid-cols-2 max-w-[56rem]";
+  if (count === 3) return "grid-cols-1 lg:grid-cols-3";
+  return "grid-cols-1 lg:grid-cols-2 xl:grid-cols-4";
+};
 
 export default function PricingReadoutPlans({
   tag = "Management Model",
   title = "Transparent 24% Cut. Zero Overhead For Owners.",
   description = "We take a flat 24% management cut of rental income paid by the home owner. We handle 100% of the work so you get completely passive returns.",
-  items = [],
+  items = DEFAULT_ITEMS,
   ariaLabel,
   className = "",
 }: PricingReadoutPlansProps) {
   const reduce = useReducedMotion();
-  const count = items.length;
-  const cols = count === 1 ? "lg:mx-auto lg:max-w-[36rem]" : count === 2 ? "lg:grid-cols-2 lg:max-w-[58rem] lg:mx-auto" : "lg:grid-cols-3";
+  const kit = useKitMotion();
+  const list = items.slice(0, 4);
 
   return (
-    <section aria-label={ariaLabel ?? title} className={`relative py-[var(--section-space)] bg-background text-foreground ${className}`}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
-          {tag && <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{tag}</p>}
-          <TerminalTitleSweep
-            text={title}
-            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[18em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.04em] font-heading font-normal"
-          />
-          {description && (
-            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.45] tracking-[0.02em] text-muted-foreground">{description}</p>
-          )}
+        <div className="mb-[clamp(2.5rem,5vw,4.5rem)] flex flex-col gap-[clamp(1rem,2vw,1.5rem)] lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            {tag && <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] opacity-60 mb-2">{tag}</p>}
+            <JetexTitle heavy={title} />
+          </div>
+          {description && <p className="max-w-[24rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{description}</p>}
         </div>
 
-        <ul className={`mt-[clamp(3rem,6vw,5rem)] grid gap-[var(--gap)] ${cols}`}>
-          {items.map((plan, index) => (
-            <motion.li
-              key={`${index}-${plan.name}`}
-              initial={reduce ? false : { opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "" }}
-              transition={{ duration: 0.8, ease: EXPO_OUT, delay: index * 0.1 }}
-              className="min-w-0 flex"
-            >
-              <article className="kit-card flex h-full w-full flex-col p-[clamp(1.5rem,2.8vw,2.5rem)] bg-card border border-border rounded-[var(--radius-card)]">
-                <div className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground">
-                  <p aria-hidden="true" className="inline">{pad(index + 1)}</p>{" • "}
-                  <p className="inline">{plan.name}</p>
+        <ul className={cn("grid gap-[var(--gap)] mx-auto", columns(list.length))}>
+          {list.map((tier, index) => (
+            <li key={index} className="min-w-0">
+              <ColorBlockReveal
+                flow
+                direction="right"
+                colorClassName="bg-current"
+                delay={index * 0.1}
+                className="h-full rounded-[var(--radius-card)]"
+                contentClassName="kit-card flex h-full flex-col gap-[clamp(1.25rem,2vw,1.75rem)] overflow-hidden p-[clamp(1.25rem,2.5vw,2.25rem)] [container-type:inline-size]"
+              >
+                <motion.div
+                  aria-hidden="true"
+                  initial={reduce ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: kit.slow, ease: kit.easeInOut, delay: index * 0.1 }}
+                  className={cn("absolute inset-x-0 top-0 origin-left bg-current", tier.featured ? "h-[2px] opacity-90 text-accent" : "h-px opacity-25")}
+                />
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70 font-mono">{tier.name}</p>
+                  {tier.badge && <p className="font-serif text-[length:var(--text-body)] italic leading-none opacity-80 text-accent">{tier.badge}</p>}
                 </div>
-
-                <h3 className="mt-[clamp(1.25rem,2vw,1.75rem)] text-[length:var(--text-h3)] leading-[1.3] font-heading font-normal">
-                  {plan.name}
-                </h3>
-
-                {plan.description && (
-                  <p className="mt-[clamp(0.75rem,1.4vw,1.25rem)] text-[length:var(--text-body)] leading-[1.45] tracking-[0.02em] text-muted-foreground">
-                    {plan.description}
-                  </p>
-                )}
-
-                <div className="mt-[clamp(1.5rem,2.4vw,2.25rem)] flex min-w-0 flex-col gap-1 border-y border-border/60 py-4">
-                  <p className="whitespace-nowrap text-[length:var(--text-h1)] leading-none tracking-[-0.04em] font-mono font-bold text-accent">
-                    {plan.price}
-                  </p>
-                  {plan.period && (
-                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                      {plan.period}
-                    </p>
-                  )}
+                <div className="flex flex-col gap-1">
+                  <JetexTitle as="p" heavy={tier.price} delay={0.15 + index * 0.1} className="whitespace-nowrap text-[length:clamp(2.5rem,1.8rem+2.6vw,4.25rem)] font-extrabold uppercase tracking-[var(--heading-tracking)] text-accent" />
+                  {tier.period && <p className="text-[length:var(--text-small)] font-mono opacity-60">{tier.period}</p>}
                 </div>
-
-                {plan.features && plan.features.length > 0 && (
-                  <ul className="mt-[clamp(1.5rem,2.4vw,2.25rem)] flex flex-col gap-3">
-                    {plan.features.map((feature, featureIndex) => (
-                      <li key={`${featureIndex}-${feature}`} className="flex items-baseline gap-3">
-                        <div aria-hidden="true" className="size-[0.4rem] shrink-0 translate-y-[-0.1em] rounded-full bg-accent" />
-                        <p className="min-w-0 text-[length:var(--text-body)] leading-[1.4] text-foreground">{feature}</p>
-                      </li>
+                {tier.description && <p className="font-serif text-[length:var(--text-body-lg)] leading-[1.3] opacity-85">{tier.description}</p>}
+                {tier.features && tier.features.length > 0 && (
+                  <ul className="flex flex-col mt-2">
+                    {tier.features.map((feature, featureIndex) => (
+                      <motion.li
+                        key={featureIndex}
+                        initial={reduce ? false : { opacity: 0, y: 12 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.8 }}
+                        transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 + index * 0.1 + featureIndex * 0.04 }}
+                        className="border-t border-current/10 py-3 flex items-start gap-2"
+                      >
+                        <span className="size-1.5 rounded-full bg-accent mt-2 shrink-0" />
+                        <p className="text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">{feature}</p>
+                      </motion.li>
                     ))}
                   </ul>
                 )}
-
-                {plan.button && (
-                  <div className="mt-auto pt-[clamp(1.75rem,2.4vw,2.5rem)]">
-                    <a href={plan.button.href} className="btn-primary min-h-[3.5rem] w-full tracking-[0.12375rem]">
-                      <p className="btn-label">{plan.button.text}</p>
-                    </a>
+                {tier.button && (
+                  <div className="mt-auto pt-4">
+                    <CharacterStaggerButton unstyled text={tier.button.text} href={tier.button.href} className={cn("w-full min-h-[3rem]", tier.featured ? "btn-primary" : "btn-secondary")} />
                   </div>
                 )}
-              </article>
-            </motion.li>
+              </ColorBlockReveal>
+            </li>
           ))}
         </ul>
       </div>
