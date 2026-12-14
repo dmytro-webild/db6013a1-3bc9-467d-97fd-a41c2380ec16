@@ -19,7 +19,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroParticleIsland" data-webild-section-id="HeroParticleIsland-1" data-section="hero" data-scene>
         <HeroParticleIsland
           title="Your Property. Your Income. Our Expertise."
-          description="Unlock luxury rental earnings effortlessly. We handle operations so you enjoy maximum returns."
+          description="Unlock luxury rental earnings effortlessly in prime markets including Miami, Aspen, and Lake Geneva, Wisconsin. We handle operations so you enjoy maximum returns."
           primaryButton={{
             text: "Discover Potential",
             href: "#pricing"
@@ -74,6 +74,12 @@ export default function HomePage() {
           tag="Property Showcase"
           title="Curated Portfolio Performance"
           items={[
+            {
+              title: "Lake Geneva Waterfront Estate",
+              readout: "$6,800 Net/Mo",
+              imageSrc: "https://img.b2bpic.net/free-photo/outdoor-swimming-pool-with-umbrella-chair-lounge-around-there-leisure-travel_74190-7876.jpg",
+              imageAlt: "luxury waterfront lake house estate in lake geneva wisconsin"
+            },
             {
               title: "Oceanfront Glass Estate",
               readout: "$5,200 Net/Mo",
