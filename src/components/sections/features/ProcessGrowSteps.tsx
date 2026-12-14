@@ -1,9 +1,6 @@
-import { motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+"use client";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
 
 type ProcessStep = { title: string };
 
@@ -13,65 +10,79 @@ type ProcessGrowStepsProps = {
   className?: string;
 };
 
-const defaultItems: ProcessStep[] = [
-  { title: "Place calibrated sensors across every plot" },
-  { title: "Stream soil, air and flux readings in real time" },
-  { title: "Check each reading against satellite imagery" },
-  { title: "Deliver audit-ready reports your buyers can trust" },
+const defaultUis = [
+  {
+    kind: "connect" as const,
+    variant: "hub" as const,
+    title: "Property Onboarding",
+    sources: [
+      { label: "50-Point Audit", icon: "file" },
+      { label: "Vendor Network", icon: "users" },
+      { label: "Smart Entry Locks", icon: "bell" },
+      { label: "Owner App Sync", icon: "link" },
+    ],
+  },
+  {
+    kind: "ranked" as const,
+    variant: "list" as const,
+    title: "Vetted Local Dispatch",
+    badge: "5-Star Rated",
+    rows: [
+      { label: "Sparkle Clean Co. (Housekeeping)", value: 0.98 },
+      { label: "Apex Plumbing (Local Handyman)", value: 0.92 },
+      { label: "Volt Electrical Crew", value: 0.86 },
+    ],
+  },
+  {
+    kind: "approve" as const,
+    variant: "checklist" as const,
+    title: "Live Smartphone Feed",
+    badge: "Synced",
+    tasks: [
+      "Front Doorbell Rung & Guest Verified",
+      "Bathroom Leaky Pipe Repair Complete",
+      "Turnover Housecleaning Passed Inspection",
+    ],
+    primary: "Notification Delivered",
+  },
+  {
+    kind: "approve" as const,
+    variant: "card" as const,
+    title: "Effortless Payout & 24% Split",
+    badge: "Monthly Net",
+    lines: 3,
+    primary: "Deposit Revenue",
+    secondary: "24% Cut",
+  },
 ];
 
-const ProcessGrowSteps = ({
-  title = "We Do Not Estimate the Land. We Measure It.",
-  items = defaultItems,
-  className,
-}: ProcessGrowStepsProps) => {
-  const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const words = title.split(/\s+/).filter(Boolean);
+export default function ProcessGrowSteps({
+  title = "How We Do All The Work For You",
+  items = [],
+  className = "",
+}: ProcessGrowStepsProps) {
+  const steps = items.map((item, index) => {
+    const raw = item.title;
+    const parts = raw.split(":");
+    const headline = parts.length > 1 ? parts[0].trim() : raw;
+    const desc = parts.length > 1 ? parts.slice(1).join(":").trim() : "";
+
+    return {
+      title: headline,
+      description: desc,
+      ui: defaultUis[index % defaultUis.length],
+    };
+  });
 
   return (
-    <section aria-label={title || "How we work"} className={cn("relative z-[1] overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
-        <motion.div initial={reduce ? "show" : "hide"} whileInView="show" viewport={{ once: true, margin: "0px 0px -10% 0px" }}>
-          <h2 className="mx-auto max-w-[17em] text-balance text-center text-[length:var(--text-h1)] [overflow-wrap:anywhere]">
-            <p className="sr-only">{title}</p>
-            <div aria-hidden="true">
-              {words.map((word, index) => (
-                <div key={index} className="-mb-[0.15em] mr-[0.24em] inline-flex overflow-hidden pb-[0.15em] last:mr-0">
-                  <motion.div variants={{ hide: { y: "110%" }, show: { y: "0%" } }} transition={{ duration: kit.slow, ease: kit.ease, delay: index * 0.03 }}>
-                    {word}
-                  </motion.div>
-                </div>
-              ))}
-            </div>
-          </h2>
-        </motion.div>
-
-        <ol className="mt-[clamp(1.5rem,3vw,3rem)] grid w-full max-w-[72rem] grid-cols-1 gap-[var(--gap)] lg:grid-cols-2">
-          {items.map((item, index) => (
-            <motion.li
-              key={index}
-              initial={reduce ? "show" : "hide"}
-              whileInView="show"
-              viewport={{ once: true, amount: 0.4 }}
-              variants={{ hide: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }}
-              transition={{ duration: kit.base, ease: kit.ease, delay: (index % 2) * 0.08 }}
-              className="kit-card flex min-w-0 items-center gap-[clamp(1rem,2.2vw,2rem)] p-[clamp(0.875rem,1.4vw,1.25rem)]"
-            >
-              <motion.div
-                variants={{ hide: { scale: 0 }, show: { scale: 1 } }}
-                transition={{ duration: 0.4, ease: kit.ease, delay: 0.15 + (index % 2) * 0.08 }}
-                className="grid size-[clamp(2.75rem,3.9vw,3.5rem)] shrink-0 place-items-center rounded-full bg-accent text-accent-foreground"
-              >
-                <p aria-hidden="true" className="font-mono text-[length:var(--text-label)] leading-none">{String(index + 1).padStart(2, "0")}</p>
-              </motion.div>
-              <p className="min-w-0 text-balance text-[length:var(--text-body)] leading-[1.1] tracking-[-0.04em] [overflow-wrap:anywhere]">{item.title}</p>
-            </motion.li>
-          ))}
-        </ol>
-      </div>
-    </section>
+    <div aria-label={title} className={className}>
+      <ProcessFluidSteps
+        tag="Simple 4-Step Process"
+        title={title}
+        mutedTitle=""
+        description="From onboarding to live notification dispatch, Hostline manages every operational detail so home owners receive passive income."
+        items={steps}
+      />
+    </div>
   );
-};
-
-export default ProcessGrowSteps;
+}
