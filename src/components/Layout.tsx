@@ -106,7 +106,7 @@ export default function Layout() {
           ]}
           copyright="© 2026 HOSTLINE Management. All rights reserved."
           backToTop="Back to top"
-          imageSrc="https://img.b2bpic.net/free-photo/view-luxurious-villa-with-modern-architectural-design_23-2151694153.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/view-luxurious-villa-with-modern-architectural-design_23-2151694153.jpg?_wi=2"
           imageAlt="Luxurious modern waterfront estate managed by HOSTLINE"
           ariaLabel="Site footer"
         />
