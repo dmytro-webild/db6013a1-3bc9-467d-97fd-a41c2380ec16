@@ -30,8 +30,8 @@ export default function AboutSection({
   phone = "",
   location = "Lake Geneva, Wisconsin",
   bio = "Handing over a multi-million dollar luxury residence requires absolute confidence. At Hostline, we aren't a distant tech company — we are local Lake Geneva specialists. I personally oversee every property partnership, ensuring white-glove housekeeping, 24/7 guest care, and total peace of mind for our home owners.",
-  imageSrc = "photo://professional founder portrait property manager lake geneva luxury estate",
-  imageAlt = "Alex Vance, Founder of Hostline in Lake Geneva, Wisconsin",
+  imageSrc = "https://img.b2bpic.net/free-photo/thoughtful-business-woman-black-suit_23-2148095673.jpg",
+  imageAlt = "Thoughtful business woman in black suit",
   className,
 }: AboutSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
