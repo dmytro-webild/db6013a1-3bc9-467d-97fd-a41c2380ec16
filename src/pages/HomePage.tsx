@@ -45,14 +45,14 @@ export default function HomePage() {
             {
               label: "Revenue Strategy",
               title: "Dynamic Revenue Optimization",
-              imageSrc: "https://img.b2bpic.net/free-photo/luxurious-villa-with-modern-architectural-design_23-2151694087.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/luxurious-villa-with-modern-architectural-design_23-2151694087.jpg?_wi=1",
               imageAlt: "Modern luxury Lake Geneva villa property patio",
               description: "Data-driven seasonal pricing models and local demand tuning to maximize your annual rental earnings."
             },
             {
               label: "Guest Hospitality",
               title: "24/7 Guest Communication",
-              imageSrc: "https://img.b2bpic.net/free-photo/vertical-shot-armchairs-around-table-windows_181624-28629.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/vertical-shot-armchairs-around-table-windows_181624-28629.jpg?_wi=1",
               imageAlt: "Luxury home interior living room and dining room Lake Geneva",
               description: "Prompt reservation inquiries, digital keyless entry, and 24/7 guest support so you never deal with late calls."
             }
@@ -78,7 +78,7 @@ export default function HomePage() {
             {
               title: "Fontana Shoreline Villa",
               readout: "Fontana-on-Geneva-Lake",
-              imageSrc: "https://img.b2bpic.net/free-photo/luxurious-villa-with-modern-architectural-design_23-2151694087.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/luxurious-villa-with-modern-architectural-design_23-2151694087.jpg?_wi=2",
               imageAlt: "Luxurious villa in Fontana Lake Geneva"
             },
             {
@@ -90,7 +90,7 @@ export default function HomePage() {
             {
               title: "Williams Bay Luxury Residence",
               readout: "Williams Bay, WI",
-              imageSrc: "https://img.b2bpic.net/free-photo/vertical-shot-armchairs-around-table-windows_181624-28629.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/vertical-shot-armchairs-around-table-windows_181624-28629.jpg?_wi=2",
               imageAlt: "Williams Bay luxury residence interior"
             },
             {
