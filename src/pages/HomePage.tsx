@@ -13,7 +13,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroParticleIsland" data-webild-section-id="HeroParticleIsland-1" data-section="hero" data-scene>
         <HeroParticleIsland
           title="Your Property. Your Income. Our Expertise."
-          description="Now accepting 5 founding properties in Lake Geneva, Wisconsin at a reduced fee. We handle 100% of guest care, cleaning, and maintenance for a flat 24% of booking revenue with zero setup fees."
+          description="Now accepting 5 founding luxury properties across the United States at a reduced fee. We handle 100% of guest care, cleaning, and maintenance for a flat 24% of booking revenue with zero setup fees."
           primaryButton={{
             text: "Explore Founding Offer",
             href: "#pricing"
@@ -67,7 +67,7 @@ export default function HomePage() {
       <div id="gallery" data-webild-section="GalleryFieldRail" data-webild-section-id="GalleryFieldRail-1" data-section="gallery" data-scene>
         <GalleryFieldRail
           tag="Founding Opportunities"
-          title="Lake Geneva Residence Showcase"
+          title="Luxury Residence Showcase"
           items={[
             {
               title: "Geneva Bay Lakefront Estate",
@@ -134,7 +134,7 @@ export default function HomePage() {
               name: "Founding 5 Offer",
               price: "20%",
               period: "for year one",
-              description: "Exclusive reduced rate for our first 5 founding luxury properties in Lake Geneva.",
+              description: "Exclusive reduced rate for our first 5 founding luxury properties across the United States.",
               features: [
                 "Reduced 20% management cut",
                 "Priority onboarding & photography",
@@ -173,7 +173,7 @@ export default function HomePage() {
       <div id="cta" data-webild-section="CtaParticleRock" data-webild-section-id="CtaParticleRock-1" data-section="cta">
         <CtaParticleRock
           title="Ready for Effortless 24% Property Management?"
-          description="Partner with Hostline for local Lake Geneva management. We handle cleaning, repairs, guest support, and listings so you receive 76% net owner income."
+          description="Partner with Hostline for premium luxury property management across the United States. We handle cleaning, repairs, guest support, and listings so you receive 76% net owner income."
           primaryButton={{
             text: "Request Direct Founder Proposal",
             href: "#contact"
@@ -187,9 +187,9 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactTickForm" data-webild-section-id="ContactTickForm-1" data-section="contact">
         <ContactTickForm
-          title="Start Your Lake Geneva Partnership"
+          title="Start Your Property Partnership"
           submitText="Book Direct Founder Consultation"
-          successText="Thank you. Founder William Basedow will personally reach out to discuss your Lake Geneva property."
+          successText="Thank you. Founder William Basedow will personally reach out to discuss your luxury property."
           readout="42.59N, 88.43W"
           sendingText="Sending..."
           errorText="Submission failed. Please try again."
