@@ -155,7 +155,7 @@ export default function HomePage() {
           title="Seamless Four-Step Launch"
           items={[
             {
-              title: "01 Connect: Share your property details & schedule a direct consultation with Alex Vance."
+              title: "01 Connect: Share your property details & schedule a direct consultation with William Basedow."
             },
             {
               title: "02 Onboard: We perform a white-glove inspection & set up smart locks and keyless entry."
@@ -189,7 +189,7 @@ export default function HomePage() {
         <ContactTickForm
           title="Start Your Lake Geneva Partnership"
           submitText="Book Direct Founder Consultation"
-          successText="Thank you. Founder Alex Vance will personally reach out to discuss your Lake Geneva property."
+          successText="Thank you. Founder William Basedow will personally reach out to discuss your Lake Geneva property."
           readout="42.59N, 88.43W"
           sendingText="Sending..."
           errorText="Submission failed. Please try again."
