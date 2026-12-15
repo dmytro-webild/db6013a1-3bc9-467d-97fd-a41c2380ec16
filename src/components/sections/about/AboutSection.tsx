@@ -24,12 +24,12 @@ type AboutSectionProps = {
 
 export default function AboutSection({
   tag = "Trust & Leadership",
-  title = "Local Lake Geneva Care. Uncompromising Standards.",
+  title = "Local Lake Forest Care. Uncompromising Standards.",
   founderName = "William Basedow",
   founderTitle = "Founder & Managing Director",
   phone = "",
-  location = "Lake Geneva, Wisconsin",
-  bio = "Handing over a multi-million dollar luxury residence requires absolute confidence. At Hostline, we aren't a distant tech company — we are local Lake Geneva specialists. I personally oversee every property partnership, ensuring white-glove housekeeping, 24/7 guest care, and total peace of mind for our home owners.",
+  location = "Lake Forest, Illinois",
+  bio = "Handing over a multi-million dollar luxury residence requires absolute confidence. At Hostline, we aren't a distant tech company — we are local Lake Forest specialists. I personally oversee every property partnership, ensuring white-glove housekeeping, 24/7 guest care, and total peace of mind for our home owners.",
   imageSrc = "",
   imageAlt = "Founder William Basedow - Photo unuploaded",
   className,
@@ -198,7 +198,7 @@ export default function AboutSection({
                 <span>Founding Portfolio Openings</span>
               </span>
               <span>•</span>
-              <span>Lake Geneva, WI</span>
+              <span>Lake Forest, IL</span>
               <span>•</span>
               <span>100% Hands-Off Operations</span>
             </motion.div>
