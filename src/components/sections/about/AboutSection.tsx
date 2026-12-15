@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { Phone, MapPin, ShieldCheck, Award } from "lucide-react";
+import { Phone, MapPin, ShieldCheck, Award, User } from "lucide-react";
 import CornerTicks from "@/components/kit/CornerTicks";
 import Media from "@/components/kit/Media";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -25,13 +25,13 @@ type AboutSectionProps = {
 export default function AboutSection({
   tag = "Trust & Leadership",
   title = "Local Lake Geneva Care. Uncompromising Standards.",
-  founderName = "Alex Vance",
+  founderName = "William Basedow",
   founderTitle = "Founder & Managing Director",
   phone = "",
   location = "Lake Geneva, Wisconsin",
   bio = "Handing over a multi-million dollar luxury residence requires absolute confidence. At Hostline, we aren't a distant tech company — we are local Lake Geneva specialists. I personally oversee every property partnership, ensuring white-glove housekeeping, 24/7 guest care, and total peace of mind for our home owners.",
-  imageSrc = "https://img.b2bpic.net/free-photo/thoughtful-business-woman-black-suit_23-2148095673.jpg",
-  imageAlt = "Thoughtful business woman in black suit",
+  imageSrc = "",
+  imageAlt = "Founder William Basedow - Photo unuploaded",
   className,
 }: AboutSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,6 +39,8 @@ export default function AboutSection({
   const kit = useKitMotion();
   const inView = useInView(sectionRef, { once: true, margin: "0px 0px -10% 0px" });
   const words = title ? title.split(/\s+/).filter(Boolean) : [];
+
+  const hasImage = Boolean(imageSrc && imageSrc !== "unuploaded");
 
   return (
     <section
@@ -49,30 +51,48 @@ export default function AboutSection({
       <div className="mx-auto w-[var(--container)]">
         <div className="grid grid-cols-1 items-center gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-12">
           
-          {/* Left Column: Founder Photo */}
+          {/* Left Column: Founder Photo Placeholder */}
           <div className="relative p-[0.5rem] lg:col-span-5">
             <CornerTicks show={inView || Boolean(reduce)} />
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 24 }}
               animate={inView || reduce ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: kit.base, ease: kit.ease }}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card"
+              className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card flex flex-col justify-between p-6"
             >
-              <Media
-                src={imageSrc}
-                alt={imageAlt}
-                className="size-full object-cover"
-              />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              {hasImage ? (
+                <>
+                  <Media
+                    src={imageSrc}
+                    alt={imageAlt}
+                    className="absolute inset-0 size-full object-cover"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                </>
+              ) : (
+                <div className="flex-1 flex flex-col items-center justify-center text-center gap-3 p-4 border border-dashed border-border/60 rounded-[var(--radius-card)] bg-background/50 my-auto">
+                  <div className="grid size-14 place-items-center rounded-full bg-accent/10 border border-accent/20 text-accent">
+                    <User className="size-6" />
+                  </div>
+                  <div className="space-y-1">
+                    <span className="inline-block font-mono text-[length:var(--text-label)] uppercase font-semibold text-accent px-2.5 py-1 rounded bg-accent/10 border border-accent/20">
+                      Photo Unuploaded
+                    </span>
+                    <p className="font-mono text-[length:var(--text-small)] text-muted-foreground mt-1">
+                      Needs photo
+                    </p>
+                  </div>
+                </div>
+              )}
               
-              <div className="absolute bottom-5 left-5 right-5 text-white">
+              <div className={cn("relative z-[1] pt-4 text-left", hasImage ? "text-white" : "text-foreground")}>
                 <p className="font-mono text-[length:var(--text-label)] uppercase text-accent font-semibold tracking-wider">
                   {founderTitle}
                 </p>
-                <h3 className="text-[length:var(--text-h3)] font-semibold leading-tight text-white mt-0.5">
+                <h3 className="text-[length:var(--text-h3)] font-semibold leading-tight mt-0.5">
                   {founderName}
                 </h3>
-                <p className="flex items-center gap-1.5 font-mono text-[length:var(--text-small)] text-white/80 mt-1.5">
+                <p className={cn("flex items-center gap-1.5 font-mono text-[length:var(--text-small)] mt-1.5", hasImage ? "text-white/80" : "text-muted-foreground")}>
                   <MapPin className="size-3.5 text-accent shrink-0" />
                   <span>{location}</span>
                 </p>
