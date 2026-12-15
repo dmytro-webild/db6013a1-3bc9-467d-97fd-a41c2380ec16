@@ -19,7 +19,7 @@ export default function HomePage() {
             href: "#pricing"
           }}
           scrollHint="Scroll to explore"
-          introDelay={0.1}
+          introDelay={1.4}
         />
       </div>
 
