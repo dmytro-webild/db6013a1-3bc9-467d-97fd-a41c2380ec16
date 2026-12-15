@@ -13,7 +13,7 @@ type LoaderSignalDotProps = {
 };
 
 export default function LoaderSignalDot({
-  readout = "Lake Geneva, WI",
+  readout = "Luxury Hospitality",
   brand = "HOSTLINE",
   introDelay = 1.4,
   onComplete,
