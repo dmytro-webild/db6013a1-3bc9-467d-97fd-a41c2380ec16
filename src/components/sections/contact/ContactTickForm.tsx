@@ -12,7 +12,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type ContactTickFormProps = {
   title?: string;
-  labels?: { name?: string; email?: string; company?: string; message?: string };
+  labels?: { name?: string; phone?: string; email?: string; company?: string; message?: string };
   submitText?: string;
   successText?: string;
   sendingText?: string;
@@ -40,9 +40,10 @@ const ContactTickForm = ({
   const form = useSiteForm();
 
   const fields = [
-    { name: "name", label: labels?.name ?? "Name", type: "text", auto: "name" },
-    { name: "email", label: labels?.email ?? "Email", type: "email", auto: "email" },
-    { name: "company", label: labels?.company ?? "Organisation", type: "text", auto: "organization" },
+    { name: "name", label: labels?.name ?? "Full Name", type: "text", auto: "name" },
+    { name: "phone", label: labels?.phone ?? "Phone Number", type: "tel", auto: "tel" },
+    { name: "email", label: labels?.email ?? "Email Address", type: "email", auto: "email" },
+    { name: "company", label: labels?.company ?? "Property Location / Type", type: "text", auto: "organization" },
   ];
 
   return (

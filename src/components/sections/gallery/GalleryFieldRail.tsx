@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
@@ -41,28 +41,9 @@ const SHAPES = [
   "h-[min(44svh,26rem)] aspect-[4/5] translate-y-[3svh]",
 ];
 
-const Readout = ({ text, play, delay }: { text: string; play: boolean; delay: number }) => {
-  const ref = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    const node = ref.current;
-    const match = text.match(/^(-?)(\d+(?:\.\d+)?)(.*)$/);
-    if (!node || !match || !play) return;
-    const [, sign, number, unit] = match;
-    const target = Number(number);
-    const decimals = number.includes(".") ? number.split(".")[1].length : 0;
-    const controls = animate(0, target, {
-      duration: 0.9,
-      delay,
-      ease: [0.19, 1, 0.22, 1],
-      onUpdate: (value) => {
-        node.textContent = `${sign}${value.toFixed(decimals)}${unit}`;
-      },
-    });
-    return () => controls.stop();
-  }, [play, text, delay]);
-
+const Readout = ({ text }: { text: string; play?: boolean; delay?: number }) => {
   return (
-    <p ref={ref} className="whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-none tabular-nums text-accent-foreground">
+    <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-none tabular-nums text-accent-foreground">
       {text}
     </p>
   );

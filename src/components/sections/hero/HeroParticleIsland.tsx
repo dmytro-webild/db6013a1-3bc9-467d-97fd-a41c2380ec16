@@ -67,7 +67,7 @@ const HeroParticleIsland = ({
       <ParticleBlock role="hero" delay={introDelay} fitTo="[data-particle-anchor]" className="absolute inset-0" />
       <div className="relative mx-auto flex h-full w-[var(--container)] flex-col pt-[clamp(5.5rem,13svh,7.5rem)] pb-[clamp(1.5rem,4svh,2.5rem)] lg:pt-[clamp(6rem,14svh,8.5rem)]">
         <div data-particle-text className="relative z-[1] flex flex-col items-start">
-          <h1 aria-label={title} className="max-w-[10.5em] text-[length:var(--text-display)] leading-[0.98] text-balance">
+          <h1 aria-label={title} className="max-w-[20em] text-[length:var(--text-display)] leading-[0.98] text-balance">
             {words.map((word, i) => (
               <div key={i} aria-hidden="true" className={`inline-block overflow-hidden pb-[0.15em] -mb-[0.15em] align-top ${i < words.length - 1 ? "mr-[0.24em]" : ""}`}>
                 <motion.div style={{ y: lift }} className="will-change-transform">
