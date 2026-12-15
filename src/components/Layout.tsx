@@ -10,6 +10,10 @@ export default function Layout() {
           brand="HOSTLINE"
           navItems={[
             {
+              name: "About Founder",
+              href: "/#about"
+            },
+            {
               name: "Services",
               href: "/#services"
             },
@@ -18,16 +22,16 @@ export default function Layout() {
               href: "/management"
             },
             {
-              name: "How It Works",
-              href: "/#process"
+              name: "Founding Residences",
+              href: "/#gallery"
             },
             {
-              name: "Revenue Calculator",
+              name: "24% Fee & Pricing",
               href: "/#pricing"
             },
             {
-              name: "Residences",
-              href: "/#gallery"
+              name: "Launch Steps",
+              href: "/#process"
             }
           ]}
           primaryButton={{
@@ -43,8 +47,6 @@ export default function Layout() {
         <FooterFieldWordmark
           brand="HOSTLINE"
           offices={[
-            "Miami, Florida",
-            "Aspen, Colorado",
             "Lake Geneva, Wisconsin"
           ]}
           columns={[
@@ -53,15 +55,15 @@ export default function Layout() {
               links: [
                 {
                   text: "About Us",
-                  href: "#hero"
+                  href: "/#about"
                 },
                 {
                   text: "Services",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
-                  text: "Portfolio",
-                  href: "#gallery"
+                  text: "Residences",
+                  href: "/#gallery"
                 }
               ]
             },
@@ -77,7 +79,7 @@ export default function Layout() {
                   href: "/#services"
                 },
                 {
-                  text: "Revenue Strategy",
+                  text: "Fee Structure",
                   href: "/#pricing"
                 },
                 {
@@ -90,12 +92,12 @@ export default function Layout() {
               title: "Owners",
               links: [
                 {
-                  text: "Revenue Estimator",
-                  href: "#pricing"
+                  text: "24% Calculator",
+                  href: "/#pricing"
                 },
                 {
-                  text: "Private Consultation",
-                  href: "#contact"
+                  text: "Direct Consultation",
+                  href: "/#contact"
                 }
               ]
             },
@@ -113,7 +115,7 @@ export default function Layout() {
               ]
             }
           ]}
-          copyright="© 2026 HOSTLINE Management. All rights reserved."
+          copyright="2026 HOSTLINE Management. All rights reserved."
           backToTop="Back to top"
           imageSrc="https://img.b2bpic.net/free-photo/view-luxurious-villa-with-modern-architectural-design_23-2151694153.jpg?_wi=2"
           imageAlt="Luxurious modern waterfront estate managed by HOSTLINE"
