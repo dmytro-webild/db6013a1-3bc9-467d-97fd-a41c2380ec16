@@ -49,7 +49,7 @@ export default function Layout() {
         <FooterFieldWordmark
           brand="HOSTLINE"
           offices={[
-            "Lake Forest, Illinois"
+            "Lake Geneva, Wisconsin"
           ]}
           columns={[
             {
