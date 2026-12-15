@@ -6,7 +6,7 @@ import LoaderSignalDot from "@/components/loaders/LoaderSignalDot";
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-particles="architecture" data-button="default" data-card="filled" data-pattern="none">
-      <LoaderSignalDot brand="HOSTLINE" readout="Lake Geneva, WI" introDelay={1.4} />
+      <LoaderSignalDot brand="HOSTLINE" readout="Luxury Hospitality" introDelay={1.4} />
       <header data-webild-section="Header">
         <NavbarHudBar
           brand="HOSTLINE"
