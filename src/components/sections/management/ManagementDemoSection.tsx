@@ -55,7 +55,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-3",
     category: "cleaning",
     title: "5-Star Housekeeping Turnover Complete",
-    message: "Lake Geneva estate cleaned, restocked, & inspected with 16 photo checks.",
+    message: "Lake Forest estate cleaned, restocked, & inspected with 16 photo checks.",
     time: "42m ago",
     status: "Turnover Passed",
     detail: "Crew #4 Lead: Sarah Jenkins. High-touch surfaces sanitized, luxury linens replaced, welcome amenities restocked.",
@@ -64,7 +64,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-4",
     category: "security",
     title: "Guest Smart Keyless Entry Verified",
-    message: "Confirmed arrival for 4-night stay at Lake Geneva Waterfront Estate.",
+    message: "Confirmed arrival for 4-night stay at Lake Forest Estate.",
     time: "1h ago",
     status: "Guest Checked In",
     detail: "Guest ID verified, digital key code #8492 issued. Concierge greeted guest via smart tablet.",
@@ -410,7 +410,7 @@ export default function ManagementDemoSection() {
                             <h4 className="text-xs font-semibold tracking-wide font-sans text-foreground">HOSTLINE OS</h4>
                             <span className="size-2 rounded-full bg-accent animate-ping" />
                           </div>
-                          <p className="text-[10px] text-muted-foreground font-mono">Lake Geneva Estate • Live Feed</p>
+                          <p className="text-[10px] text-muted-foreground font-mono">Lake Forest Estate • Live Feed</p>
                         </div>
                       </div>
                       <div className="text-right">
